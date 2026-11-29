@@ -48,7 +48,7 @@ public class PantallaTests
     {
         var buscador = new BuscadorFalso();
         var respuesta = Datos.RespuestaMjolnir.ToArray();
-        respuesta[24] = 32;
+        respuesta[24] = 50;
         buscador.Puerto.Respuesta = respuesta;
         using var p = new Pantalla(buscador);
         Assert.False(p.Conectar());

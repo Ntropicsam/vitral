@@ -302,7 +302,7 @@ public sealed class Motor : IDisposable
     {
         var info = _pantalla.Estado.Info;
         var salida = _salida with { Rotacion = _salida.Rotacion + (info?.GiroDeFabrica ?? 0) };
-        return _compositor.Componer(Entrada(), info?.Ancho ?? _tema.Ancho, info?.Alto ?? _tema.Alto, salida, _vistaPrevia);
+        return _compositor.Componer(Entrada(), info?.Ancho ?? _tema.Ancho, info?.Alto ?? _tema.Alto, salida, _vistaPrevia, info?.Formato ?? FormatoCuadro.Jpeg);
     }
 
     private EntradaEscena Entrada() =>

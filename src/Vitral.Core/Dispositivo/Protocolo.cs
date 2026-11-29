@@ -40,6 +40,10 @@ public static class Protocolo
 
     private static ReadOnlySpan<byte> Magia => [0x12, 0x34, 0x56, 0x78];
 
+    // De RGB565 solo el 320 × 320 (PM 32): el 320 × 240 gira distinto y el 640 × 172 reempaqueta filas.
+    public static bool Soportado(FormatoCuadro formato, int ancho, int alto) =>
+        formato == FormatoCuadro.Jpeg || (ancho, alto) == (320, 320);
+
     public static byte[] PaqueteHandshake()
     {
         var paquete = new byte[TamanoCabecera];

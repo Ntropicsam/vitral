@@ -51,7 +51,7 @@ public sealed class Pantalla(IBuscadorUsb buscador) : IDisposable
             {
                 info = info.Con(forzado);
             }
-            if (info.Formato != FormatoCuadro.Jpeg)
+            if (!Protocolo.Soportado(info.Formato, info.Ancho, info.Alto))
             {
                 apertura.Puerto.Dispose();
                 Estado = new EstadoPantalla(EstadoConexion.NoSoportada, info, "Esta pantalla recibe imágenes en RGB565, que Vitral todavía no maneja.");

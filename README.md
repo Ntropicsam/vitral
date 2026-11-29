@@ -72,7 +72,7 @@ temperatures.
 Requires Windows 10 or 11 (64-bit) and WebView2, which ships with Windows 11. No
 Zadig or extra drivers: Windows already binds WinUSB to the screen.
 
-The interface is in English and Spanish and follows the Windows language; you can
+The interface is in English, Spanish and German and follows the Windows language; you can
 change it in the settings.
 
 ## Supported screens

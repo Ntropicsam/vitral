@@ -22,14 +22,16 @@ export interface TemaResumen {
   miniatura: string | null;
 }
 
-export type Idioma = "auto" | "es" | "en";
+export type IdiomaEfectivo = "es" | "en" | "de";
+
+export type Idioma = "auto" | IdiomaEfectivo;
 
 export interface AjustesVitral {
   brillo: number;
   rotacion: number;
   modoJuego: boolean;
   idioma: Idioma;
-  idiomaEfectivo: "es" | "en";
+  idiomaEfectivo: IdiomaEfectivo;
   modeloForzado: string | null;
   arranque: boolean;
   trccArrancaSolo: boolean;

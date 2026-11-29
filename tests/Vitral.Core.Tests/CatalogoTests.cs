@@ -28,9 +28,11 @@ public class CatalogoTests
 
     [Theory]
     [InlineData(15)]
-    [InlineData(32)]
     [InlineData(50)]
     public void Las_de_RGB565_no_estan_soportadas(byte pm) => Assert.False(Catalogo.Buscar(pm, 0).Soportado);
+
+    [Fact]
+    public void La_de_320x320_RGB565_si_esta_soportada() => Assert.True(Catalogo.Buscar(32, 0).Soportado);
 
     [Fact]
     public void La_Frozen_Warframe_Ultra_viene_girada_de_fabrica() =>

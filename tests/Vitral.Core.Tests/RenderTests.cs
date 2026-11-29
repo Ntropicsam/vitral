@@ -86,6 +86,18 @@ public class RenderTests
         Assert.Equal((640, 480), (vista.Width, vista.Height));
     }
 
+    [Fact]
+    public void Rgb565_sale_en_big_endian_y_la_vista_sigue_en_jpeg()
+    {
+        var tema = new Tema { Ancho = 320, Alto = 320, Fondo = new Fondo { Color = "#ff0000" } };
+        using var c = new Compositor();
+        var r = c.Componer(Entrada(tema), 320, 320, AjustesSalida.PorDefecto, conVista: false, formato: Vitral.Core.Dispositivo.FormatoCuadro.Rgb565);
+        Assert.Equal(320 * 320 * 2, r.Pantalla.Length);
+        Assert.Equal((0xF8, 0x00), (r.Pantalla[0], r.Pantalla[1]));
+        using var vista = Decodificar(r.Vista);
+        Assert.Equal((320, 320), (vista.Width, vista.Height));
+    }
+
     [Theory]
     [InlineData(-90, 270)]
     [InlineData(450, 90)]

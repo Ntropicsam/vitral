@@ -2,7 +2,7 @@ namespace Vitral.Core.Dispositivo;
 
 public sealed record ModeloPanel(string Nombre, int Ancho, int Alto, FormatoCuadro Formato, int GiroDeFabrica = 0)
 {
-    public bool Soportado => Formato == FormatoCuadro.Jpeg;
+    public bool Soportado => Protocolo.Soportado(Formato, Ancho, Alto);
 }
 
 public static class Catalogo

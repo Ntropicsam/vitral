@@ -76,7 +76,7 @@ nombres en `dev/decompiler/AUDIT_DISCOVERY.md`]. Vitral usa la misma tabla
 | 13, 17, 18 | — | — | 960 × 320 | JPEG |
 | 14 | — | — | 640 × 480 | JPEG |
 | 15 | — | — | 640 × 172 | RGB565 |
-| 32 | — | — | 320 × 320 | RGB565 |
+| 32 | — | — | 320 × 320 | RGB565 big-endian |
 | 50 | — | — | 320 × 240 | RGB565 big-endian |
 | 63, 64 | — | — | 1600 × 720 | JPEG |
 | 65, 66 | — | — | 1920 × 462 | JPEG |
@@ -108,8 +108,10 @@ Offset  Tipo        Valor
 - JPEG baseline normal; Vitral usa calidad 90.
 - El ancho y alto de la cabecera tienen que ser los del JPEG. Si no, el panel pinta
   solo la parte en que se cruzan, sin dar error [L, issue #262].
-- RGB565 (PM 15, 32 y 50) va sin compresión, 2 bytes por píxel [L]. Vitral todavía
-  no lo soporta.
+- RGB565 (PM 15, 32 y 50) va sin compresión, 2 bytes por píxel, fila por fila [L].
+  Vitral soporta el de PM 32 (320 × 320): big-endian, sin giro, probado en una
+  pantalla real (PM 32, SUB 1). PM 15 reempaqueta las filas y PM 50 gira distinto;
+  esos dos siguen sin soporte.
 
 ## Envío
 

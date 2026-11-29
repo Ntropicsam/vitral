@@ -91,7 +91,8 @@ settings.
 | Frozen Warframe Ultra, Frozen Vision V2 | 480 × 480 (mounted upside down, Vitral corrects it) | Should work |
 | Levita Vision and other 1600 × 720 screens | 1600 × 720 | Should work |
 | Wide screens: 1920 × 462, 1920 × 440, 1280 × 480, 960 × 540, 960 × 320, 854 × 480, 800 × 480 | — | Should work |
-| 320 × 320, 320 × 240 RGB565 and 640 × 172 screens | — | Not yet: they use a different image format |
+| 320 × 320 RGB565 screens | 320 × 320 | Tested |
+| 320 × 240 RGB565 and 640 × 172 screens | — | Not yet: they use a different image format |
 
 Screens with other ids (`87CD:70DB`, `0402:3922`, `0416:5302` and similar) use a
 different protocol and are not supported yet.
@@ -176,7 +177,7 @@ The editor also runs on its own in a browser, against a simulated Vitral:
 Vitral is young and there is plenty to do, so help of any size is welcome:
 
 - **Testing a screen** that is not marked as tested yet.
-- **RGB565 screens** (320 × 320, 640 × 172) and the other protocols (`87CD:70DB`,
+- **RGB565 screens** (320 × 240, 640 × 172) and the other protocols (`87CD:70DB`,
   `0402:3922`, `0416:5302`).
 - **Translations** of the interface into more languages.
 - **Editor features**: new gauge styles, clocks, graphs.

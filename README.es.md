@@ -91,7 +91,8 @@ ajustes.
 | Frozen Warframe Ultra, Frozen Vision V2 | 480 × 480 (vienen montadas al revés, Vitral lo corrige) | Debería funcionar |
 | Levita Vision y otras de 1600 × 720 | 1600 × 720 | Debería funcionar |
 | Pantallas anchas: 1920 × 462, 1920 × 440, 1280 × 480, 960 × 540, 960 × 320, 854 × 480, 800 × 480 | — | Debería funcionar |
-| Pantallas de 320 × 320, de 320 × 240 en RGB565 y de 640 × 172 | — | Todavía no: usan otro formato de imagen |
+| Pantallas de 320 × 320 en RGB565 | 320 × 320 | Probada |
+| Pantallas de 320 × 240 en RGB565 y de 640 × 172 | — | Todavía no: usan otro formato de imagen |
 
 Las pantallas con otros identificadores (`87CD:70DB`, `0402:3922`, `0416:5302` y
 parecidos) hablan otro protocolo y todavía no están soportadas.
@@ -176,7 +177,7 @@ El editor también corre solo en el navegador, con un Vitral simulado:
 Vitral está empezando y hay mucho por hacer, así que cualquier ayuda suma:
 
 - **Probar una pantalla** que todavía no esté marcada como probada.
-- **Pantallas RGB565** (320 × 320, 640 × 172) y los otros protocolos (`87CD:70DB`,
+- **Pantallas RGB565** (320 × 240, 640 × 172) y los otros protocolos (`87CD:70DB`,
   `0402:3922`, `0416:5302`).
 - **Traducir** la interfaz a más idiomas.
 - **Funciones del editor**: medidores nuevos, relojes, gráficas.

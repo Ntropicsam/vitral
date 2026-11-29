@@ -1,4 +1,5 @@
 using SkiaSharp;
+using Vitral.Core.Dispositivo;
 
 namespace Vitral.Core.Render;
 
@@ -22,7 +23,7 @@ public sealed class Compositor : IDisposable
     private SKSurface? _tema;
     private SKSurface? _panel;
 
-    public CuadroRenderizado Componer(EntradaEscena entrada, int anchoPanel, int altoPanel, AjustesSalida ajustes, bool conVista = true)
+    public CuadroRenderizado Componer(EntradaEscena entrada, int anchoPanel, int altoPanel, AjustesSalida ajustes, bool conVista = true, FormatoCuadro formato = FormatoCuadro.Jpeg)
     {
         ArgumentNullException.ThrowIfNull(entrada);
         ArgumentNullException.ThrowIfNull(ajustes);
@@ -38,16 +39,46 @@ public sealed class Compositor : IDisposable
         }
 
         using var imagenTema = _tema.Snapshot();
-        if (a.Rotacion == 0 && tema.Ancho == anchoPanel && tema.Alto == altoPanel)
+        var directo = a.Rotacion == 0 && tema.Ancho == anchoPanel && tema.Alto == altoPanel;
+        if (directo && formato == FormatoCuadro.Jpeg)
         {
             var unico = Jpeg(imagenTema);
             return new CuadroRenderizado(unico, unico, cajas, entrada.Cuadro);
         }
 
-        using var girada = AlPanel(imagenTema, anchoPanel, altoPanel, a.Rotacion);
-        var pantalla = Jpeg(girada);
+        using var girada = directo ? null : AlPanel(imagenTema, anchoPanel, altoPanel, a.Rotacion);
+        var panel = girada ?? imagenTema;
+        if (formato == FormatoCuadro.Rgb565)
+        {
+            // La vista previa del editor siempre es JPEG, aunque el panel reciba RGB565.
+            return new CuadroRenderizado(Rgb565BigEndian(panel), Jpeg(imagenTema), cajas, entrada.Cuadro);
+        }
+        var pantalla = Jpeg(panel);
         var vista = conVista ? Jpeg(imagenTema) : pantalla;
         return new CuadroRenderizado(pantalla, vista, cajas, entrada.Cuadro);
+    }
+
+    // RGB565 por filas, 2 bytes por píxel, byte alto primero: lo que espera el panel PM 32
+    // (TRCC: ImageTo565, rama big-endian de is320x320).
+    public static byte[] Rgb565BigEndian(SKImage imagen)
+    {
+        var info = new SKImageInfo(imagen.Width, imagen.Height, SKColorType.Rgb565, SKAlphaType.Opaque);
+        var datos = new byte[info.BytesSize];
+        unsafe
+        {
+            fixed (byte* p = datos)
+            {
+                if (!imagen.ReadPixels(info, (nint)p, info.RowBytes, 0, 0))
+                {
+                    throw new InvalidOperationException("No se pudo convertir el cuadro a RGB565.");
+                }
+            }
+        }
+        for (var i = 0; i < datos.Length; i += 2)
+        {
+            (datos[i], datos[i + 1]) = (datos[i + 1], datos[i]);
+        }
+        return datos;
     }
 
     public void Dispose()

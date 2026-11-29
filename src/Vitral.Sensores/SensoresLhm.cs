@@ -107,6 +107,8 @@ public sealed class SensoresLhm : IFuenteSensores
         {
             Agregar(hardware, hardware, lista);
         }
+        // Algunas GPU NVIDIA reportan el mismo sensor dos veces (p. ej. /gpu-nvidia/0/load/3): se queda el primero.
+        lista = lista.DistinctBy(e => e.Info.Id, StringComparer.Ordinal).ToList();
         _entradas = lista;
         _porId = lista.ToDictionary(e => e.Info.Id, StringComparer.Ordinal);
         _agrupacion = Agregados.Agrupar(lista.Select(e => e.Info).ToList());

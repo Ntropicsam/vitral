@@ -143,6 +143,7 @@ export function Ajustes() {
                   { valor: "auto", texto: t("ajustes.idiomaAuto") },
                   { valor: "es", texto: "Español" },
                   { valor: "en", texto: "English" },
+                  { valor: "de", texto: "Deutsch" },
                 ] }]}
                 onCambio={(v) => enviar({ tipo: "ajustes.cambiar", idioma: v as Idioma })}
               />

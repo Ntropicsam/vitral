@@ -44,7 +44,7 @@ export function canalSimulado(): Canal {
     rotacion: 0,
     modoJuego: true,
     idioma: "auto",
-    idiomaEfectivo: navigator.language.startsWith("es") ? "es" : "en",
+    idiomaEfectivo: navigator.language.startsWith("es") ? "es" : navigator.language.startsWith("de") ? "de" : "en",
     modeloForzado: null,
     arranque: true,
     trccArrancaSolo: true,
@@ -209,7 +209,7 @@ export function canalSimulado(): Canal {
       {
         const { tipo: _, ...cambios } = m;
         ajustes = { ...ajustes, ...cambios };
-        if (cambios.idioma) ajustes.idiomaEfectivo = cambios.idioma === "auto" ? (navigator.language.startsWith("es") ? "es" : "en") : cambios.idioma;
+        if (cambios.idioma) ajustes.idiomaEfectivo = cambios.idioma === "auto" ? (navigator.language.startsWith("es") ? "es" : navigator.language.startsWith("de") ? "de" : "en") : cambios.idioma;
         enviarAjustes();
         estado();
         dibujar();

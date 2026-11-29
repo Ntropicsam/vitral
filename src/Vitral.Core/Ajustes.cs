@@ -23,7 +23,7 @@ public sealed record Ajustes
         Rotacion = AjustesSalida.NormalizarRotacion(Rotacion),
         TemaActivo = Temas.AlmacenTemas.EsIdValido(TemaActivo) ? TemaActivo : null,
         ModeloForzado = Dispositivo.Catalogo.PorClave(ModeloForzado) is null ? null : ModeloForzado,
-        Idioma = Idioma is "es" or "en" ? Idioma : "auto",
+        Idioma = Idioma is "es" or "en" or "de" ? Idioma : "auto",
     };
 }
 

@@ -39,7 +39,7 @@ const inicial: Estado = {
     rotacion: 0,
     modoJuego: true,
     idioma: "auto",
-    idiomaEfectivo: navigator.language.startsWith("es") ? "es" : "en",
+    idiomaEfectivo: navigator.language.startsWith("es") ? "es" : navigator.language.startsWith("de") ? "de" : "en",
     modeloForzado: null,
     arranque: false,
     trccArrancaSolo: false,

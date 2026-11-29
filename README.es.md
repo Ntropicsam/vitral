@@ -72,7 +72,7 @@ foto detrás de las temperaturas de tu CPU y tu GPU.
 Pide Windows 10 u 11 de 64 bits y WebView2, que viene con Windows 11. No hace falta
 Zadig ni drivers: Windows ya le pone WinUSB a la pantalla.
 
-La interfaz está en español y en inglés y sigue el idioma de Windows; lo puedes
+La interfaz está en español, inglés y alemán y sigue el idioma de Windows; lo puedes
 cambiar en los ajustes.
 
 ## Pantallas compatibles
